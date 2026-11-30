@@ -506,9 +506,9 @@ class BluelimeSystem
         return $objects_temp;
     }
 
-    public static function get_latest_price_list(int $store_id=2):array{
+    public static function get_latest_price_list(int $store_id=1):array{
         //Store_id must always be despensary
-        $store_id = 2;
+        $store_id = 1;
         
         $priceListModel = model('Inventory/PriceListModel');
 
@@ -535,7 +535,7 @@ class BluelimeSystem
 
     public static function get_latest_price_for_item(int $item_id):float{
         //Store_id must always be despensary
-        $store_id = 2;
+        $store_id = 1;
         
         $priceListModel = model('Inventory/PriceListModel');
 
@@ -2623,7 +2623,7 @@ class BluelimePOS {
 
         $item_id_list = [-99,...BluelimeSystem::collect_field_value_from_object($sales_details, 'item_id')];
 
-        $item_batch_quantity_temp = $transactionModel->select('item_id, batch_number, MIN(expiry_date) as expiry_date, SUM(quantity) as batch_quantity')->where('store_id', 2)->whereIn('item_id',$item_id_list)->groupBy('item_id, batch_number')->having('batch_quantity >',0)->findAll();
+        $item_batch_quantity_temp = $transactionModel->select('item_id, batch_number, MIN(expiry_date) as expiry_date, SUM(quantity) as batch_quantity')->where('store_id', 1)->whereIn('item_id',$item_id_list)->groupBy('item_id, batch_number')->having('batch_quantity >',0)->findAll();
 
         //BluelimeSystem::show_and_die($transactionModel->db->lastQuery);
 
@@ -2641,7 +2641,7 @@ class BluelimePOS {
 
         $transaction_data = [];
         foreach($sales_mains as $index => $sales_main){
-            $store_id = ($sales_main['sales_type'] == BluelimeConfiguration::SALES_TYPE::DISPENSARY) ? 2 : 3;
+            $store_id = ($sales_main['sales_type'] == BluelimeConfiguration::SALES_TYPE::DISPENSARY) ? 1 : 1;
             $transaction_type = ($sales_main['sales_type'] == BluelimeConfiguration::SALES_TYPE::DISPENSARY) ? BluelimeConfiguration::INVENTORY_TRANSACTION_TYPE::DISPENSE_SALES : BluelimeConfiguration::INVENTORY_TRANSACTION_TYPE::COMPOUNDING_SALES;
             $sales_mains[$index]['sales_detail'] = [];
             foreach($sales_details as $sales_detail){

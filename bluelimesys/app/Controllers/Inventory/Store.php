@@ -1474,7 +1474,7 @@ class Store extends \App\Controllers\BaseController
         $grvDetailModel = model('Inventory/GRVDetailModel');
         $loggeduser = BluelimeAuthentication::get_logged_user_data();
         //$store_id = $loggeduser['extra']['default_store'] ?? -1;
-        $store_id = 2;
+        $store_id = 1;
 
         $search_item = $_REQUEST['search_key'] ?? '';
         $search_item = trim($search_item);
@@ -1552,7 +1552,7 @@ class Store extends \App\Controllers\BaseController
         $effective_date = $_POST['effective_date'] ?? date('Y-m-d');
     
         $loggeduser = BluelimeAuthentication::get_logged_user_data();
-        $store_id = 2;
+        $store_id = 1;
         //BluelimeSystem::print_associated_array($item_price_list,false);
 
         $priceListModel = model('Inventory/PriceListModel');

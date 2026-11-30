@@ -113,7 +113,7 @@ class Dispensary extends \App\Controllers\BaseController
         $supplierModel = model('Inventory/SupplierModel');
         $purchaseMainModel = model('Inventory/PurchaseMainModel');
         
-        $store_id = 2;
+        $store_id = 1;
 
         $transactions = $transactionModel->select('item_id, batch_number, expiry_date, SUM(quantity) as quantity')->where('created_at >=',FISCAL_YEAR_BEGINIG)->where('created_at <=',FISCAL_YEAR_ENDING)->where('store_id',$store_id)->groupBy('item_id, batch_number, expiry_date')->having('SUM(quantity) >',0)->findAll();
         $items = $itemModel->findAll();
@@ -146,7 +146,7 @@ class Dispensary extends \App\Controllers\BaseController
         
 
         $store_items = $transactionModel->select('item_id, SUM(quantity) as quantity')->where('created_at >=',FISCAL_YEAR_BEGINIG)->where('created_at <=',FISCAL_YEAR_ENDING)->where('store_id',1)->groupBy('item_id')->having('SUM(quantity) >', 0)->findAll();
-        $zero_balance_items = $transactionModel->select('item_id, SUM(quantity) as quantity')->where('created_at >=',FISCAL_YEAR_BEGINIG)->where('created_at <=',FISCAL_YEAR_ENDING)->where('store_id',2)->groupBy('item_id')->having('SUM(quantity) =', 0)->findAll();
+        $zero_balance_items = $transactionModel->select('item_id, SUM(quantity) as quantity')->where('created_at >=',FISCAL_YEAR_BEGINIG)->where('created_at <=',FISCAL_YEAR_ENDING)->where('store_id',1)->groupBy('item_id')->having('SUM(quantity) =', 0)->findAll();
 
         $store_items = BluelimeSystem::index_object_list_array_by_unique_field($store_items, 'item_id');
         $zero_balance_items = BluelimeSystem::index_object_list_array_by_unique_field($zero_balance_items, 'item_id');
@@ -891,7 +891,8 @@ public function combine_and_send_to_pos_past_posting(){
         $transactionModel = model('Inventory/TransactionModel');
         $itemModel = model('Inventory/ItemModel');
         $loggeduserdata = BluelimeSystem::$Authentication::get_logged_user_data();
-        $default_store_id = $loggeduserdata['extra']['default_store'] ?? -1;
+        //$default_store_id = $loggeduserdata['extra']['default_store'] ?? -1;
+        $default_store_id = 1;
         $prescription_group_id = $_POST['prescription_group_id'];
 
         $prescriptions = $prescriptionModel->where('prescription_group_id',$prescription_group_id)->findAll();
@@ -1252,7 +1253,7 @@ public function combine_and_send_to_pos_past_posting(){
         $peachtreeItemModel = model('Inventory/PeachtreeItemModel');
         $financeMaintainModel = model('Inventory/FinanceMaintainModel');
         
-        $store_id = $_GET['store_id'] ?? 2;
+        $store_id = $_GET['store_id'] ?? 1;
         $stock_cards = BluelimeSystem::get_stock_cards($item_id, $store_id);
         $selected_item = $itemModel->find($item_id);
         $peachtree_items = $peachtreeItemModel->where('item_id',$item_id)->findAll(1);
@@ -1621,7 +1622,7 @@ public function combine_and_send_to_pos_past_posting(){
 
     public function inventory(){
         $show_zero = $_GET['show_zero'] ?? 0;
-        $store_id = $_GET['store_id'] ?? 2;
+        $store_id = $_GET['store_id'] ?? 1;
         $item_type = strtoupper(trim($_GET['item_type'] ?? ''));
         if(!in_array($item_type, ['DRUG','COSMOTICS']))
             $item_type = '';
@@ -1752,7 +1753,7 @@ public function combine_and_send_to_pos_past_posting(){
     }
 
     public function inventory_count_print(){
-        $store_id = $_GET['store_id'] ?? 2;
+        $store_id = $_GET['store_id'] ?? 1;
         $type = $_GET['type'] ?? '';
         $itemLocationModel = model('Inventory/ItemLocationModel');
         $financeMaintainModel = model('Inventory/FinanceMaintainModel');
@@ -1803,7 +1804,7 @@ public function combine_and_send_to_pos_past_posting(){
         $data = [
             'type' => $type,
             'branch_number' => $peachtree_integration['branch']['number'],
-            'store_name' => $store_id == 2 ? 'Dispensary' : 'Compounding',
+            'store_name' => $store_id == 1 ? 'Dispensary' : 'Compounding',
             'items' => $items,
             'active_menu' => 'inventory_count',
             'active_sub_menu' => 'inventory_count_print',
@@ -2063,7 +2064,7 @@ public function combine_and_send_to_pos_past_posting(){
     }
 
     public function inventory_item_with_no_location(){
-        $store_id = 2; //$_GET['store_id'] ?? 1;
+        $store_id = 1; //$_GET['store_id'] ?? 1;
         $itemLocationModel = model('Inventory/ItemLocationModel');
         $itemModel = model('Inventory/ItemModel');
         $transactionModel = model('Inventory/TransactionModel');

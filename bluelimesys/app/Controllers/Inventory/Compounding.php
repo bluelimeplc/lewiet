@@ -28,7 +28,7 @@ class Compounding extends \App\Controllers\BaseController
     }
 
     public function prepare(){
-        $store_id = 2; //$loggeduser['extra']['default_store'] ?? -1; //Get from logged user default store
+        $store_id = 1; //$loggeduser['extra']['default_store'] ?? -1; //Get from logged user default store
 
         $com_pre_id = $_GET['id'] ?? -1;
 
@@ -150,7 +150,7 @@ class Compounding extends \App\Controllers\BaseController
 
         $store_id = 3; //$loggeduser['extra']['default_store'] ?? -1; //Get from logged user default store
 
-        $items = BluelimeSystem::get_all_items_with_price_and_quantity(2);
+        $items = BluelimeSystem::get_all_items_with_price_and_quantity(1);
 
         $prescription_main = $compoundingPrescriptionMainModel->find($id);
         $prescription_detail = $compoundingPrescriptionDetailModel->where('main_id', $id)->findAll();
@@ -525,7 +525,7 @@ class Compounding extends \App\Controllers\BaseController
         $itemModel = model('Inventory/ItemModel');
 
         $stock_item =  $_POST['stock_item_id']??"";
-        $store_id =  2;
+        $store_id =  1;
 
         $stores = $storeModel->findAll();
         $items = $itemModel->findAll();

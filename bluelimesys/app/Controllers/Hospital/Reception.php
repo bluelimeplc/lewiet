@@ -2592,7 +2592,7 @@ class Reception extends \App\Controllers\BaseController
         else
             $billModel->update($bill_id,['bill_status' => BluelimeConfiguration::BILL_SENT_TO_POS, 'pos_bill_id'=>$pos_bill['id'], 'sent_to_pos' => 1]);
             
-        return redirect()->to(site_url(relativePath: '/hospital/reception/pendingbills'));
+        return redirect()->to(site_url(relativePath: '/cashier'));
     }
 
 

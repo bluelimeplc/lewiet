@@ -659,7 +659,7 @@ function save_sales(send_to_pos = 0) {
         dataType: 'json',
         success: function(result) {
             if(result.status == "success"){
-                location = '/inventory/dispensary/';
+                location = send_to_pos ? '/cashier' : '/inventory/dispensary/';
             }
             else{
                 toastr['error'](result.message);
