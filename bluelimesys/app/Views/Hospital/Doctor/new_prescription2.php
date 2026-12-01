@@ -134,7 +134,6 @@
                                     <div class="panel-title">
                                         <div style="text-align: center;">
                                             <b>Prescription<br>
-                                                <u>RANK Specialized Dermatology Clinic</u>
                                             </b>
                                             <hr>
                                             <b>Name: </b><?= $patient_name ?> | <b>Sex: </b><?= $patient['sex'] ?> | <b>Age: </b><?= BluelimeSystem::year_difference($patient['date_of_birth'], date('Y-m-d'))  ?> | <b>Date: </b><?= date('Y-m-d') ?>

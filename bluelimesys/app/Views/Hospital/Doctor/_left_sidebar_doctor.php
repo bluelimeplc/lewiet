@@ -76,7 +76,7 @@
 <?php 
     }
 ?>
-<img src="/img/rank_bot.jpg" width="100px" title="Scan to Join Rank Dermatology" data-toggle="tooltip" data-html="true" style="margin-left: 45px;border-radius: 15px;">
+<!--img src="/img/rank_bot.jpg" width="100px" title="Scan to Join Rank Dermatology" data-toggle="tooltip" data-html="true" style="margin-left: 45px;border-radius: 15px;"-->
                                             
 
 
